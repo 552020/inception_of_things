@@ -63,3 +63,49 @@ GitLab:  http://localhost:8929   user root, password: make gitlab-password
 Argo CD: make port-forward, then https://localhost:8080   user admin, password: make argo-password
 App:     curl http://localhost:8888
 slombard@slombard-VirtualBox:~/42/inception_of_things/bonus$
+make test
+==========================================
+Bonus Verification Tests
+==========================================
+
+ℹ Checking the cluster bonus...
+✓ Cluster k3d-bonus answers
+ℹ Testing that the node is Ready...
+✓ The node is Ready
+
+ℹ Testing namespaces...
+
+✓ Namespace argocd exists
+✓ Namespace dev exists
+✓ Namespace gitlab exists
+
+ℹ Testing Argo CD...
+
+✓ All pods in argocd are Ready
+
+ℹ Testing GitLab...
+
+✓ The GitLab pod in namespace gitlab is Ready
+✓ GitLab answers at http://localhost:8929 (sign-in page, HTTP 200)
+✓ The repository root/rpodackIoT exists on GitLab and has a branch main
+
+ℹ Testing that Argo CD follows the local GitLab (up to 300 s for the first sync)...
+
+✓ dev-app follows the local GitLab: http://gitlab.gitlab.svc.cluster.local:8929/root/rpodackIoT.git
+✓ dev-app is Synced and Healthy
+
+ℹ Testing the application in dev...
+
+✓ The pod wil-playground in namespace dev is Running and Ready
+✓ curl http://localhost:8888 answers: {"status":"ok", "message": "v1"}
+✓ The application serves v1, the same as the image tag of the Deployment
+
+==========================================
+Test Summary
+==========================================
+Total tests: 14
+Passed: 14
+Failed: 0
+
+All tests passed! ✓
+slombard@slombard-VirtualBox:~/42/inception_of_things/bonus$
